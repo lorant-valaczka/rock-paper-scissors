@@ -16,3 +16,19 @@ function getComputerChoice() {
 }
 
 console.log(getComputerChoice());
+
+function getHumanChoice() {
+    
+    let humanChoice = prompt("Choose one from these options: rock, paper or scissors").toLowerCase();
+
+    if (humanChoice !== "rock" && humanChoice !== "paper" && humanChoice !==  "scissors") {
+        return "Wrong answer!"
+    }
+    
+    else {
+        return humanChoice;
+    }
+        
+}
+
+console.log(getHumanChoice());
