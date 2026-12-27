@@ -1,12 +1,12 @@
 function getComputerChoice() {
 
-    const computerChoice = Math.random() * 3;
+    const randomNumber = Math.random() * 3;
 
-    if (computerChoice <= 1) {
+    if (randomNumber <= 1) {
         return "rock";
     }
 
-    else if (computerChoice <= 2) {
+    else if (randomNumber <= 2) {
         return "paper";
     }
 
@@ -35,39 +35,40 @@ function playGame() {
     let humanScore = 0;
     let tie = 0;
 
-    function winnerIs() {
+    function getWinner() {
         if (humanScore > computerScore) {
-            return "Human"
+            return "Human";
         }
 
         else if (humanScore < computerScore) {
-            return "Computer"
+            return "Computer";
         } else {
-            return "Tie"
+            return "Tie";
         }
     }
 
 
-    function summaryMessage() {
+    function announceGameResult() {
 
 
-        console.log("Game Summary:\n", "Human's Score: " + humanScore + " Computer's score: " + computerScore + " Tie: " + tie, "\n", "Game winner: ", winnerIs());
+        console.log("Game Summary:\n", "Human's Score: " + humanScore + 
+            " Computer's score: " + computerScore + " Tie: " + tie, "\n", "Game winner: ", getWinner());
 
     }
 
     function playRound(humanChoice, computerChoice) {
 
-        function computerWins(humanChoice, computerChoice) {
+        function announceComputerWin(humanChoice, computerChoice) {
             computerScore = computerScore + 1;
             console.log("You lose! ", computerChoice, " beats ", humanChoice);
         }
 
-        function humanWins(humanChoice, computerChoice) {
+        function announceHumanWin(humanChoice, computerChoice) {
             humanScore = humanScore + 1;
             console.log("Flawless victory! ", humanChoice, " beats ", computerChoice);
         }
 
-        function itsTie(humanChoice, computerChoice) {
+        function announceTie(humanChoice, computerChoice) {
             tie = tie + 1;
             console.log("There are two ", humanChoice, " It's a tie.");
         }
@@ -75,37 +76,37 @@ function playGame() {
         switch (humanChoice) {
             case "rock":
                 if (computerChoice === "scissors") {
-                    humanWins(humanChoice, computerChoice);
+                    announceHumanWin(humanChoice, computerChoice);
                 }
                 else if (computerChoice === "paper") {
-                    computerWins(humanChoice, computerChoice);
+                    announceComputerWin(humanChoice, computerChoice);
                 }
                 else {
-                    itsTie(humanChoice, computerChoice);
+                    announceTie(humanChoice, computerChoice);
                 }
                 break;
 
             case "paper":
                 if (computerChoice === "rock") {
-                    humanWins(humanChoice, computerChoice);
+                    announceHumanWin(humanChoice, computerChoice);
                 }
                 else if (computerChoice === "scissors") {
-                    computerWins(humanChoice, computerChoice);
+                    announceComputerWin(humanChoice, computerChoice);
                 }
                 else {
-                    itsTie(humanChoice, computerChoice);
+                    announceTie(humanChoice, computerChoice);
                 }
                 break;
 
             case "scissors":
                 if (computerChoice === "paper") {
-                    humanWins(humanChoice, computerChoice);
+                    announceHumanWin(humanChoice, computerChoice);
                 }
                 else if (computerChoice === "rock") {
-                    computerWins(humanChoice, computerChoice);
+                    announceComputerWin(humanChoice, computerChoice);
                 }
                 else {
-                    itsTie(humanChoice, computerChoice);
+                    announceTie(humanChoice, computerChoice);
                 }
         }
 
@@ -131,9 +132,9 @@ function playGame() {
     computerSelection = getComputerChoice();
     playRound(humanSelection, computerSelection);
 
-    summaryMessage();
+    announceGameResult();
 
 }
 
-playGame()
+playGame();
 
