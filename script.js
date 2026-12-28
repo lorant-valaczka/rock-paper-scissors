@@ -19,13 +19,10 @@ function getHumanChoice() {
 
     let humanChoice = prompt("Choose one from these options: rock, paper or scissors").toLowerCase();
 
-    if (humanChoice !== "rock" && humanChoice !== "paper" && humanChoice !== "scissors") {
-        return humanChoice = prompt("Wrong answer. Only these answers work well: rock, paper or scissors").toLowerCase();
+    while (humanChoice !== "rock" && humanChoice !== "paper" && humanChoice !== "scissors") {
+        humanChoice = prompt("Wrong answer. Only these answers work well: rock, paper or scissors").toLowerCase();
     }
-
-    else {
-        return humanChoice;
-    }
+    return humanChoice;
 
 }
 
@@ -51,7 +48,7 @@ function playGame() {
     function announceGameResult() {
 
 
-        console.log("Game Summary:\n", "Human's Score: " + humanScore + 
+        console.log("Game Summary:\n", "Human's Score: " + humanScore +
             " Computer's score: " + computerScore + " Tie: " + tie, "\n", "Game winner: ", getWinner());
 
     }
@@ -112,16 +109,16 @@ function playGame() {
 
     }
 
-    
+
     let roundCounter = 1;
-    
+
     while (roundCounter <= 5) {
         const humanSelection = getHumanChoice();
         const computerSelection = getComputerChoice();
         playRound(humanSelection, computerSelection);
         roundCounter++;
 
-    } 
+    }
 
     announceGameResult();
 
